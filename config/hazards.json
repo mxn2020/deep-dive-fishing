@@ -1,0 +1,12 @@
+{
+  "jelly": {
+    "oxygen": 14,
+    "radius": 20,
+    "count": 13,
+    "minY": 500,
+    "maxY": 2550,
+    "color": "#d7a4ff",
+    "drift": 36,
+    "bob": 18
+  }
+}

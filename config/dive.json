@@ -1,0 +1,19 @@
+{
+  "width": 480,
+  "height": 800,
+  "worldDepth": 2700,
+  "surfaceY": 150,
+  "diverRadius": 16,
+  "sink": 72,
+  "rise": 156,
+  "swim": 220,
+  "oxygen": 100,
+  "oxygenDrain": 1.15,
+  "depthDrain": 0.00155,
+  "riseDrain": 0.5,
+  "refill": 18,
+  "commit": 80,
+  "spawnMargin": 42,
+  "invuln": 1.05,
+  "bob": 6
+}

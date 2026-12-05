@@ -1,0 +1,19 @@
+{
+  "title": "Deep Dive Fishing",
+  "start": "Dive",
+  "hint": "You sink. Arrows move. Hold Space or Rise to swim up. Fish score. Jellyfish steal air. Surface before air hits zero.",
+  "oxygen": "Air",
+  "score": "Fish",
+  "depth": "Depth",
+  "best": "Best",
+  "rise": "Rise",
+  "left": "Left",
+  "right": "Right",
+  "surfaced": "You surfaced",
+  "drowned": "Out of air",
+  "again": "Dive again",
+  "caught": "Caught",
+  "banked": "Best saved.",
+  "lost": "Surface with air to save a best score.",
+  "meters": "m"
+}

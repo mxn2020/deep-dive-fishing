@@ -1,0 +1,44 @@
+{
+  "kinds": [
+    {
+      "id": "sardine",
+      "points": 10,
+      "minY": 260,
+      "maxY": 980,
+      "color": "#7ec8ff",
+      "w": 30,
+      "h": 14,
+      "count": 12
+    },
+    {
+      "id": "tang",
+      "points": 25,
+      "minY": 860,
+      "maxY": 1680,
+      "color": "#3fbf86",
+      "w": 36,
+      "h": 16,
+      "count": 8
+    },
+    {
+      "id": "grouper",
+      "points": 50,
+      "minY": 1500,
+      "maxY": 2300,
+      "color": "#f0a020",
+      "w": 44,
+      "h": 22,
+      "count": 6
+    },
+    {
+      "id": "koi",
+      "points": 100,
+      "minY": 2100,
+      "maxY": 2580,
+      "color": "#e85d4c",
+      "w": 50,
+      "h": 24,
+      "count": 4
+    }
+  ]
+}

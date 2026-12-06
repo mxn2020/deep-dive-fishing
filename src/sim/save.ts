@@ -1,3 +1,4 @@
+import { config } from "./config";
 import type { DiveState, SaveData } from "./types";
 import { SAVE_VERSION } from "./types";
 
@@ -22,6 +23,9 @@ function blank(): SaveData {
     dives: 0,
     lastScore: 0,
     lastSurfaced: false,
+    coins: 0,
+    tank: 0,
+    line: 0,
   };
 }
 
@@ -48,12 +52,16 @@ export function migrate(data: Partial<SaveData>): SaveData | null {
   const dives = typeof data.dives === "number" ? data.dives : 0;
   const lastScore = typeof data.lastScore === "number" ? data.lastScore : 0;
   const lastSurfaced = data.lastSurfaced === true;
+  const num = (v: unknown): number => (typeof v === "number" && v >= 0 ? Math.floor(v) : 0);
   return {
     version: SAVE_VERSION,
     best: data.best,
     dives,
     lastScore,
     lastSurfaced,
+    coins: num(data.coins),
+    tank: num(data.tank),
+    line: num(data.line),
   };
 }
 
@@ -65,6 +73,7 @@ export function saveSave(data: SaveData): void {
 export function recordDive(save: SaveData, state: DiveState): SaveData {
   const surfaced = state.phase === "surfaced";
   const score = state.diver.score;
+  const earned = surfaced ? score : Math.floor((score * config.shop.drownedPercent) / 100);
   const nextBest = surfaced ? Math.max(save.best, score) : save.best;
   const next: SaveData = {
     version: SAVE_VERSION,
@@ -72,6 +81,9 @@ export function recordDive(save: SaveData, state: DiveState): SaveData {
     dives: save.dives + 1,
     lastScore: score,
     lastSurfaced: surfaced,
+    coins: save.coins + earned,
+    tank: save.tank,
+    line: save.line,
   };
   saveSave(next);
   return next;

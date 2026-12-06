@@ -1,7 +1,7 @@
 {
   "title": "Deep Dive Fishing",
   "start": "Dive",
-  "hint": "You sink. Arrows move. Hold Space or Rise to swim up. Fish score. Jellyfish steal air. Surface before air hits zero.",
+  "hint": "Hold Space or Rise to swim up. Surface before the air runs out.",
   "oxygen": "Air",
   "score": "Fish",
   "depth": "Depth",
@@ -15,5 +15,15 @@
   "caught": "Caught",
   "banked": "Best saved.",
   "lost": "Surface with air to save a best score.",
-  "meters": "m"
+  "meters": "m",
+  "step1": "You sink on your own. Steer with the arrows or Left and Right.",
+  "step2": "Swim into fish to catch them. Jellyfish drain your air.",
+  "step3": "Hold Space or Rise to swim up. Surface with air left to bank your catch.",
+  "coins": "Coins",
+  "tank": "Air tank",
+  "line": "Reach",
+  "maxed": "Max",
+  "sound": "Sound",
+  "earned": "earned",
+  "shopHead": "Upgrades"
 }

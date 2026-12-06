@@ -55,7 +55,7 @@ export function catchFish(state: DiveState): void {
     if (!fish.alive) {
       continue;
     }
-    const limit = config.dive.diverRadius + Math.min(fish.w, fish.h) * 0.45;
+    const limit = config.dive.diverRadius + state.reach + Math.min(fish.w, fish.h) * 0.45;
     if (near(diver.x, diver.y, fish.x, fish.y, limit)) {
       fish.alive = false;
       diver.score += fish.points;

@@ -1,4 +1,5 @@
 import { config } from "./config";
+import { maxAir, reachBonus } from "./shop";
 import type { DiveState, Fish, Jelly } from "./types";
 
 function mulberry32(seed: number): () => number {
@@ -11,14 +12,14 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-export function createDive(seed: number): DiveState {
+export function createDive(seed: number, tank = 0, line = 0): DiveState {
   const rand = mulberry32(seed);
   const diver = {
     x: config.dive.width / 2,
     y: config.dive.surfaceY,
     vx: 0,
     vy: 0,
-    oxygen: config.dive.oxygen,
+    oxygen: maxAir(tank),
     score: 0,
     deepest: config.dive.surfaceY,
     invuln: 0,
@@ -31,6 +32,8 @@ export function createDive(seed: number): DiveState {
     fish: spawnFish(rand),
     jellies: spawnJellies(rand),
     elapsed: 0,
+    maxOxygen: maxAir(tank),
+    reach: reachBonus(line),
   };
 }
 

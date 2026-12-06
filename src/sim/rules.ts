@@ -65,7 +65,7 @@ function breathe(state: DiveState, intent: Intent, dt: number, depth: number): v
   const diver = state.diver;
   const dive = config.dive;
   if (depth <= 0 && !state.committed) {
-    diver.oxygen = Math.min(dive.oxygen, diver.oxygen + dive.refill * dt);
+    diver.oxygen = Math.min(state.maxOxygen, diver.oxygen + dive.refill * dt);
     return;
   }
   if (depth <= 0) {

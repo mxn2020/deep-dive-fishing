@@ -6,6 +6,9 @@ export interface SaveData {
   dives: number;
   lastScore: number;
   lastSurfaced: boolean;
+  coins: number;
+  tank: number;
+  line: number;
 }
 
 export interface FishKind {
@@ -62,4 +65,6 @@ export interface DiveState {
   fish: Fish[];
   jellies: Jelly[];
   elapsed: number;
+  maxOxygen: number;
+  reach: number;
 }

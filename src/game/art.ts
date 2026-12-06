@@ -32,7 +32,7 @@ export function paintSea(scene: Phaser.Scene): void {
   g.fillEllipse(400, dive.worldDepth - 50, 80, 24);
   g.fillStyle(hex(palette.kelp), 1);
   let i = 0;
-  while (i < 8) {
+  while (i < Math.ceil(dive.width / 58)) {
     const x = 28 + i * 58;
     g.fillEllipse(x, dive.worldDepth - 110, 12, 90);
     g.fillEllipse(x + 8, dive.worldDepth - 150, 10, 60);

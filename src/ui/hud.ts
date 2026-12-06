@@ -1,7 +1,8 @@
 import { bindHold, type Axis } from "../input/pad";
 import { config } from "../sim/config";
 import { currentBest } from "../sim/save";
-import { buy, costOf, starsFor, type Upgrade } from "../sim/shop";
+import { starsFor } from "../sim/shop";
+import { paintShop } from "./shop";
 import { isMuted, toggleMute } from "../audio/tones";
 import type { DiveState, SaveData } from "../sim/types";
 
@@ -154,37 +155,11 @@ function setPanel(title: string, body: string, button: string, first: boolean, s
   nodes.stars.hidden = first;
   nodes.stars.textContent = "\u2605".repeat(stars) + "\u2606".repeat(config.shop.stars.length - stars);
   nodes.body.hidden = body === "";
-  paintShop();
+  paintShop(nodes.shop, saveRef, onBuy);
   nodes.title.textContent = title;
   nodes.body.textContent = body;
   nodes.again.textContent = button;
   nodes.panel.hidden = false;
-}
-
-function paintShop(): void {
-  if (!nodes || !saveRef) {
-    return;
-  }
-  const save = saveRef;
-  const head = document.createElement("p");
-  head.className = "coins";
-  head.textContent = `${texts.coins} ${save.coins}`;
-  nodes.shop.replaceChildren(head);
-  for (const kind of ["tank", "line"] as Upgrade[]) {
-    const cost = costOf(save, kind);
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "buy";
-    b.textContent = `${texts[kind]} ${save[kind]}${cost === null ? ` (${texts.maxed})` : ` \u2192 ${cost}`}`;
-    b.disabled = cost === null || save.coins < cost;
-    b.addEventListener("click", () => {
-      if (buy(save, kind)) {
-        onBuy(save);
-        paintShop();
-      }
-    });
-    nodes.shop.append(b);
-  }
 }
 
 function depthMeters(y: number): number {

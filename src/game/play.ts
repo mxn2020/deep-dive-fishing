@@ -5,7 +5,9 @@ import { config } from "../sim/config";
 import { createDive } from "../sim/field";
 import { stepDive } from "../sim/rules";
 import type { DiveState, Fish, Jelly } from "../sim/types";
-import { finishDive, paintHud, showReady } from "../ui/hud";
+import { blip } from "../audio/tones";
+import { loadSave } from "../sim/save";
+import { finishDive, markDiveStart, paintHud, showReady } from "../ui/hud";
 
 interface Bubble {
   node: Phaser.GameObjects.Arc;
@@ -22,6 +24,7 @@ interface Run {
   bubbles: Bubble[];
   anchor: Phaser.GameObjects.Zone;
   ended: boolean;
+  paused: boolean;
 }
 
 let run: Run | null = null;
@@ -31,6 +34,16 @@ export class PlayScene extends Phaser.Scene {
     super("play");
   }
 
+  setPaused(on: boolean): void {
+    if (run) {
+      run.paused = on;
+    }
+  }
+
+  phase(): string {
+    return run ? run.state.phase : "";
+  }
+
   init(data: { auto?: boolean } | undefined): void {
     const auto = data?.auto === true;
     this.data.set("auto", auto);
@@ -38,7 +51,8 @@ export class PlayScene extends Phaser.Scene {
 
   create(): void {
     const auto = this.data.get("auto") === true;
-    const state = createDive(Date.now() >>> 0);
+    const save = loadSave();
+    const state = createDive(Date.now() >>> 0, save.tank, save.line);
     if (auto) {
       state.phase = "dive";
     }
@@ -56,12 +70,13 @@ export class PlayScene extends Phaser.Scene {
       bubbles: makeBubbles(this),
       anchor,
       ended: false,
+      paused: false,
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       run = null;
     });
     if (!auto) {
-      showReady();
+      showReady(save);
     }
     paintHud(state);
   }
@@ -74,18 +89,31 @@ export class PlayScene extends Phaser.Scene {
       run.state.phase = "dive";
       run.state.diver.y = config.dive.surfaceY;
       run.state.committed = false;
+      markDiveStart();
       return;
     }
     this.scene.restart({ auto: true });
+    markDiveStart();
   }
 
   update(time: number, delta: number): void {
     if (!run) {
       return;
     }
+    if (run.paused) {
+      return;
+    }
     const dt = Math.min(0.05, delta / 1000);
     const before = run.state.phase;
+    const score = run.state.diver.score;
+    const air = run.state.diver.oxygen;
     stepDive(run.state, readIntent(), dt);
+    if (run.state.diver.score > score) {
+      blip(660, 0.08, 0.05);
+    }
+    if (run.state.diver.oxygen < air - 5) {
+      blip(150, 0.2, 0.07);
+    }
     run.anchor.setPosition(run.state.diver.x, run.state.diver.y);
     drawDiver(run.diverGfx, run.state.diver, time / 1000);
     syncFish(run.state.fish, run.fishGfx);

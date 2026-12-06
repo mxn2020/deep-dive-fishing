@@ -1,0 +1,7 @@
+{
+  "drownedPercent": 50,
+  "tank": { "step": 12, "costs": [60, 140, 260, 420, 640] },
+  "line": { "step": 7, "costs": [50, 120, 220, 360, 560] },
+  "stars": [100, 300, 600],
+  "wide": { "width": 960, "height": 540, "crowd": 2 }
+}
